@@ -61,7 +61,7 @@ export function Contact() {
   return (
     <section className="wrap block contact" id="contact" aria-labelledby="contact-title">
       <Stack gap={5}>
-        <Heading level={2} type="display-2" weight="medium" id="contact-title">
+        <Heading level={2} type="display-2" id="contact-title">
           {site.contactTitle}
         </Heading>
         <Text as="p">{site.contact}</Text>

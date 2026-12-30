@@ -89,7 +89,7 @@ export function Comments({ projectSlug }: { projectSlug: string }) {
                 <Avatar name={comment.name} />
                 <Stack gap={1}>
                   <Stack direction="horizontal" gap={2} align="center" wrap="wrap">
-                    <Text weight="semibold">{comment.name}</Text>
+                    <Text weight="medium">{comment.name}</Text>
                     <Text type="supporting" color="secondary">
                       <Timestamp value={comment.createdAt} />
                     </Text>

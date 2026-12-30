@@ -70,7 +70,7 @@ export function ModerationPage() {
           <li key={comment.id}>
             <Stack gap={2}>
               <Stack direction="horizontal" gap={2} align="center" wrap="wrap">
-                <Text weight="semibold">{comment.name}</Text>
+                <Text weight="medium">{comment.name}</Text>
                 <Text type="supporting" color="secondary">
                   {`on ${projects.find((p) => p.slug === comment.project)?.title ?? comment.project}`}
                 </Text>
@@ -97,7 +97,7 @@ export function ModerationPage() {
   return (
     <main className="wrap moderation">
       <Stack gap={8}>
-        <Heading level={1} type="display-2" weight="medium">
+        <Heading level={1} type="display-2">
           Messages and comments
         </Heading>
         {problem && <Text role="alert">{problem}</Text>}
@@ -126,7 +126,7 @@ export function ModerationPage() {
                   <li key={message.id}>
                     <Stack gap={2}>
                       <Stack direction="horizontal" gap={2} align="center" wrap="wrap">
-                        <Text weight="semibold">{message.name}</Text>
+                        <Text weight="medium">{message.name}</Text>
                         <Link href={`mailto:${message.email}`}>{message.email}</Link>
                         <Text type="supporting" color="secondary">
                           <Timestamp value={message.createdAt} />

@@ -35,7 +35,7 @@ export default function App() {
           style={{ paddingInline: 0 }}
           label="Main"
           heading={
-            <Link href="#" color="primary" weight="semibold" type="large">
+            <Link href="#" color="primary" type="large" className="wordmark">
               {site.name}
             </Link>
           }
@@ -57,7 +57,7 @@ export default function App() {
       {piece && project ? <ProjectPage key={project.slug} project={project} piece={piece} /> : hash === 'moderate' ? <ModerationPage /> : <Home />}
       <footer className="wrap">
         <Stack className="site-foot" direction="horizontal" justify="between" gap={4} wrap="wrap">
-          <Text weight="semibold">{site.name}</Text>
+          <Text className="wordmark">{site.name}</Text>
           <Text color="secondary">Made with Claude and other AI tools</Text>
         </Stack>
       </footer>

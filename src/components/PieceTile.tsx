@@ -26,7 +26,7 @@ export function PieceTile({ piece }: { piece: Piece }) {
         onFocus={start}
         onBlur={stop}
       >
-        <figure className="tile-frame selectable">
+        <figure className="tile-frame crop selectable">
           {piece.video ? (
             <video
               ref={video}

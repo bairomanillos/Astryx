@@ -20,7 +20,7 @@ The name, headline, About and Contact text are in `src/content/site.ts`.
 
 ## Look
 
-Colours and type sizes are in `src/theme/viewportTheme.ts`. Run `npm run theme`
+Colours and type sizes are in `src/theme/studioTheme.ts`. Run `npm run theme`
 after changing it. `src/gallery.css` holds the page layout.
 
 ## Comments
