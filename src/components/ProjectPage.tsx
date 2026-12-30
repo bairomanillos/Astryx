@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { Button } from '@astryxdesign/core/Button'
 import { Heading } from '@astryxdesign/core/Heading'
 import { MetadataList, MetadataListItem } from '@astryxdesign/core/MetadataList'
@@ -14,7 +15,8 @@ export function ProjectPage({ project, piece }: Props) {
 
   return (
     <main>
-      <figure className="stage">
+      <section className="wrap stage" aria-label={piece.title}>
+        <figure className="stage-print crop" style={{ '--ratio': piece.width / piece.height } as CSSProperties}>
         {piece.video ? (
           <video
             key={piece.slug}
@@ -37,7 +39,8 @@ export function ProjectPage({ project, piece }: Props) {
             height={piece.height}
           />
         )}
-      </figure>
+        </figure>
+      </section>
 
       {project.pieces.length > 1 && (
         <nav className="wrap strip" aria-label={`Pieces in ${project.title}`}>
@@ -57,7 +60,7 @@ export function ProjectPage({ project, piece }: Props) {
 
       <section className="wrap work">
         <Stack gap={6}>
-          <Heading level={1} type="display-2" weight="medium" className="page-head" textWrap="balance">
+          <Heading level={1} type="display-2" className="page-head" textWrap="balance">
             {project.title}
           </Heading>
           <Text as="p">{project.description}</Text>

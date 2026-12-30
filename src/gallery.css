@@ -1,4 +1,4 @@
-/* Hallmark · Index opening, the gallery wall is the first screen · theme: Astryx viewport, extends neutral · nav: edge-aligned · footer: colophon line */
+/* Hallmark · Index opening, the gallery wall is the first screen · theme: studio (by request) · redesign: restyle · genre: editorial · nav: edge-aligned · footer: colophon line */
 /* Hallmark · waive 26b · pressed states come from the Astryx buttons and tabs · this file only lays out links around pictures */
 /* Layout the Astryx components do not cover. Colours, type, spacing and radii
    come from the theme's tokens only. */
@@ -10,7 +10,16 @@ html {
   scroll-behavior: smooth;
 }
 /* The theme's tokens exist inside <Theme>, so the page colour is set there. */
-[data-astryx-theme='viewport'] {
+[data-astryx-theme='studio'] {
+  --mark: color-mix(in oklab, var(--color-text-primary) 72%, transparent);
+  --dot: color-mix(in oklab, var(--color-text-primary) 16%, transparent);
+  --guide: var(--color-accent);
+  /* The accent, deep enough to see as a thin ring on paper. */
+  --focus: color-mix(in oklab, var(--color-accent) 70%, var(--color-text-primary));
+  --focus-outline-color: var(--focus);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .05 0 0 0 0 .09 0 0 0 0 .15 0 0 0 9 -4.6'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+  position: relative;
+  isolation: isolate;
   min-height: 100svh;
   font-family: var(--font-family-body);
   color: var(--color-text-primary);
@@ -18,6 +27,64 @@ html {
 }
 .site-head {
   padding-block: var(--spacing-3);
+}
+
+/* Proof paper: a dot grid with a fine grain, at the top and foot of a page. */
+[data-astryx-theme='studio']::before,
+.site-foot::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--grain), radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 1.4px);
+  background-size:
+    160px 160px,
+    24px 24px;
+}
+[data-astryx-theme='studio']::before {
+  inset-block-start: 0;
+  height: 26rem;
+  mask-image: linear-gradient(black 60%, transparent);
+}
+.site-foot::before {
+  inset-block-end: 0;
+  height: 14rem;
+  mask-image: linear-gradient(transparent, black 50%);
+}
+
+/* Crop marks at the corners of a printed piece: two ticks to a corner. */
+.crop {
+  --off: 10px;
+  --tick: 6px;
+  position: relative;
+}
+.crop::before {
+  --line: linear-gradient(var(--mark), var(--mark));
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--off));
+  pointer-events: none;
+  background-image: var(--line), var(--line), var(--line), var(--line), var(--line), var(--line), var(--line), var(--line);
+  background-repeat: no-repeat;
+  background-size:
+    var(--tick) 1px,
+    1px var(--tick),
+    var(--tick) 1px,
+    1px var(--tick),
+    var(--tick) 1px,
+    1px var(--tick),
+    var(--tick) 1px,
+    1px var(--tick);
+  background-position:
+    left 0 top var(--off),
+    left var(--off) top 0,
+    right 0 top var(--off),
+    right var(--off) top 0,
+    left 0 bottom var(--off),
+    left var(--off) bottom 0,
+    right 0 bottom var(--off),
+    right var(--off) bottom 0;
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -77,22 +144,25 @@ html {
   inset-block-end: var(--spacing-3);
   inset-inline-start: var(--spacing-3);
   padding: var(--spacing-1) var(--spacing-2);
+  border: 1px solid var(--mark);
   border-radius: var(--radius-inner);
   background: var(--color-background-surface);
 }
 .tile-text {
-  padding-block-start: var(--spacing-3);
+  padding-block-start: var(--spacing-4);
   max-width: 46ch;
 }
 
-/* The signature: a work you point at is outlined like a selected object. */
+/* A work you point at gets an orange construction box. */
 .selectable {
-  outline: 2px solid transparent;
+  outline: 1px solid transparent;
   outline-offset: 4px;
 }
-:where(a:hover) > .selectable,
-:where(a:focus-visible) > .selectable {
+:where(a:hover) > .selectable {
   outline-color: var(--color-accent);
+}
+:where(a:focus-visible) > .selectable {
+  outline: 2px solid var(--focus);
 }
 .tile-link:focus-visible {
   outline: none;
@@ -102,13 +172,54 @@ html {
   padding-block: clamp(var(--spacing-12), 9vw, 8rem) 0;
 }
 .wall-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: end;
-  gap: var(--spacing-4);
-  padding-block: var(--spacing-8) var(--spacing-6);
+  display: grid;
+  gap: var(--spacing-5);
+  padding-block: var(--spacing-6) var(--spacing-8);
 }
+
+/* The signature: the headline is set on its own font's guides. Hedvig Letters
+   Serif measures, in thousandths of the type size: cap height 700, x-height
+   520, descender -257. At the headline's leading of 1.3 the baseline sits 1em
+   below the top of each line, so the guides repeat with the lines. */
+.measured {
+  position: relative;
+  font-family: var(--font-family-heading);
+  font-size: var(--text-display-1-size);
+  line-height: 1.3;
+}
+.measured .page-head {
+  letter-spacing: -0.022em;
+  --faint: color-mix(in oklab, var(--guide) 60%, transparent);
+  background-image:
+    linear-gradient(transparent 0.3em, var(--faint) 0.3em calc(0.3em + 1px), transparent 0),
+    linear-gradient(transparent 0.48em, var(--faint) 0.48em calc(0.48em + 1px), transparent 0),
+    linear-gradient(transparent 1em, var(--guide) 1em calc(1em + 1px), transparent 0),
+    linear-gradient(transparent 1.257em, var(--faint) 1.257em calc(1.257em + 1px), transparent 0);
+  background-size: 100% 1.3em;
+}
+/* The guides' readouts, where the headline fits on one line. */
+.readouts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.readouts li {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-start: calc(var(--at) * 1em);
+  line-height: 0;
+}
+.readouts .readout {
+  display: block;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  transform: translateY(calc(-100% - 2px));
+}
+/* Hangs below its line, clear of the cap height above it. */
+.readouts li:nth-child(2) .readout {
+  transform: translateY(3px);
+}
+
 
 .about {
   display: grid;
@@ -117,6 +228,7 @@ html {
   align-items: center;
 }
 .contact {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   gap: var(--spacing-12);
@@ -133,16 +245,12 @@ html {
 
 /* One work */
 .stage {
-  display: flex;
-  justify-content: center;
-  background: var(--color-background-muted);
+  padding-block: var(--spacing-6) var(--spacing-5);
 }
-.stage .media {
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: min(78svh, 60rem);
-  object-fit: contain;
+.stage-print {
+  width: min(100%, min(74svh, 60rem) * var(--ratio));
+  aspect-ratio: var(--ratio);
+  margin: 0 auto;
 }
 .strip {
   display: grid;
@@ -202,6 +310,11 @@ html {
   border-block-start: 1px solid var(--color-border-emphasized);
 }
 
+@media (max-width: 80rem) {
+  .readouts {
+    display: none;
+  }
+}
 @media (max-width: 52rem) {
   .about,
   .contact,
@@ -218,5 +331,18 @@ html {
   }
   .tile-rest {
     display: none;
+  }
+}
+.wordmark,
+.wordmark * {
+  font-family: var(--font-family-heading);
+  font-size: var(--text-heading-3-size);
+  font-weight: 400;
+  letter-spacing: -0.005em;
+}
+@media (max-width: 30rem) {
+  .site-head .wordmark,
+  .site-head .wordmark * {
+    font-size: 1.125rem;
   }
 }

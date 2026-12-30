@@ -1,7 +1,7 @@
 /* Order matters: fonts, reset, components, theme, then this site's layout. */
-@import '@astryxdesign/theme-neutral/fonts.css';
-@import '@fontsource-variable/familjen-grotesk';
+@import '@fontsource/hedvig-letters-serif';
+@import '@fontsource-variable/geist';
 @import '@astryxdesign/core/reset.css';
 @import '@astryxdesign/core/astryx.css';
-@import './theme/viewport.css';
+@import './theme/studio.css';
 @import './gallery.css';
