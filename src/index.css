@@ -1,9 +1,7 @@
-/* Order matters: fonts, reset, components, then theme. */
+/* Order matters: fonts, reset, components, theme, then this site's layout. */
 @import '@astryxdesign/theme-neutral/fonts.css';
+@import '@fontsource-variable/familjen-grotesk';
 @import '@astryxdesign/core/reset.css';
 @import '@astryxdesign/core/astryx.css';
-@import '@astryxdesign/theme-neutral/theme.css';
-
-body {
-  font-family: var(--font-family-body);
-}
+@import './theme/viewport.css';
+@import './gallery.css';

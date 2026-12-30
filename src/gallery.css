@@ -1,0 +1,235 @@
+/* Hallmark · Stage hero, the build animation beside the head · theme: Astryx viewport, extends neutral · nav: edge-aligned · footer: colophon line */
+/* Hallmark · waive 26b · pressed states come from the Astryx buttons and tabs · this file only lays out links around pictures */
+/* Layout the Astryx components do not cover. Colours, type, spacing and radii
+   come from the theme's tokens only. */
+html,
+body {
+  overflow-x: clip;
+}
+html {
+  scroll-behavior: smooth;
+}
+/* The theme's tokens exist inside <Theme>, so the page colour is set there. */
+[data-astryx-theme='viewport'] {
+  min-height: 100svh;
+  font-family: var(--font-family-body);
+  color: var(--color-text-primary);
+  background: var(--color-background-body);
+}
+.site-head {
+  padding-block: var(--spacing-3);
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.wrap {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: clamp(var(--spacing-4), 4vw, var(--spacing-12));
+}
+.page-head {
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+/* Opening: the headline beside the lead piece, filling the first screen. */
+.opening {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--spacing-6) var(--spacing-10);
+  align-items: center;
+  min-height: min(calc(100svh - 5rem), 40rem);
+  padding-block: var(--spacing-6);
+}
+.opening-text {
+  max-width: 40ch;
+}
+.lead-frame {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+}
+
+/* Any picture or clip. */
+.media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--color-background-muted);
+}
+.lead-toggle {
+  position: absolute;
+  inset-block-start: var(--spacing-4);
+  inset-inline-end: var(--spacing-4);
+  border-radius: var(--radius-element);
+  background: var(--color-background-surface);
+}
+
+/* Rows of works at their own proportions: each tile's width follows its
+   ratio, so every tile in a row is the same height and nothing is cropped. */
+.wall {
+  display: grid;
+  gap: var(--spacing-10);
+}
+.wall-row {
+  display: flex;
+  gap: var(--spacing-6);
+}
+.tile {
+  flex: var(--ratio) 1 0;
+  min-width: 0;
+  margin: 0;
+}
+.tile-rest {
+  flex: var(--ratio) 1 0;
+}
+.tile-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.tile-frame {
+  position: relative;
+  aspect-ratio: var(--ratio);
+}
+.tile-length {
+  position: absolute;
+  inset-block-end: var(--spacing-3);
+  inset-inline-start: var(--spacing-3);
+  padding: var(--spacing-1) var(--spacing-2);
+  border-radius: var(--radius-inner);
+  background: var(--color-background-surface);
+}
+.tile-text {
+  padding-block-start: var(--spacing-3);
+  max-width: 46ch;
+}
+
+/* The signature: a work you point at is outlined like a selected object. */
+.selectable {
+  outline: 2px solid transparent;
+  outline-offset: 4px;
+}
+:where(a:hover) > .selectable,
+:where(a:focus-visible) > .selectable {
+  outline-color: var(--color-accent);
+}
+.tile-link:focus-visible {
+  outline: none;
+}
+.lead-link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.block {
+  padding-block: clamp(var(--spacing-12), 9vw, 8rem) 0;
+}
+.wall-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: var(--spacing-4);
+  padding-block-end: var(--spacing-8);
+}
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--spacing-12);
+  align-items: center;
+}
+.figure {
+  --hairline-plate: var(--color-background-body);
+  --hairline-hi: var(--color-text-primary);
+  --hairline-edge: var(--color-text-secondary);
+  --hairline-mid: var(--color-text-secondary);
+  --hairline-lo: var(--color-border-emphasized);
+  width: 100%;
+}
+
+/* One work */
+.stage {
+  display: flex;
+  justify-content: center;
+  background: var(--color-background-muted);
+}
+.stage .media {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(78svh, 60rem);
+  object-fit: contain;
+}
+.strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(6rem, 10rem);
+  justify-content: center;
+  gap: var(--spacing-3);
+  padding-block: var(--spacing-3);
+  overflow-x: auto;
+}
+.strip-link {
+  aspect-ratio: 16 / 10;
+}
+.strip-link:focus-visible {
+  outline: none;
+}
+[aria-current='true'] > .selectable {
+  outline-color: var(--color-accent);
+}
+.strip .selectable {
+  outline-offset: -2px;
+}
+.work {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--spacing-12);
+  padding-block-start: var(--spacing-10);
+  align-items: start;
+}
+.comment-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--spacing-6);
+}
+.comment-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.site-foot {
+  margin-block-start: clamp(var(--spacing-12), 9vw, 8rem);
+  padding-block: var(--spacing-10);
+  border-block-start: 1px solid var(--color-border-emphasized);
+}
+
+@media (max-width: 52rem) {
+  .opening,
+  .about,
+  .work {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-6);
+  }
+  .work {
+    gap: var(--spacing-12);
+  }
+  .opening {
+    min-height: 0;
+  }
+  .wall-row {
+    display: grid;
+    gap: var(--spacing-10);
+  }
+  .tile-rest {
+    display: none;
+  }
+}
