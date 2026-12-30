@@ -7,6 +7,7 @@ import { Text } from '@astryxdesign/core/Text'
 import { site } from '../content/site'
 import { pieces } from '../content/works'
 import { toRows } from '../lib/rows'
+import { Contact } from './Contact'
 import { PieceTile } from './PieceTile'
 
 export function Home() {
@@ -51,6 +52,8 @@ export function Home() {
           ))}
         </Stack>
       </section>
+
+      <Contact />
     </main>
   )
 }

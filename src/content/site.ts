@@ -5,4 +5,6 @@ export const site = {
   headline: 'Buildings, rendered and animated',
   aboutTitle: 'About me',
   about: ['I am an architect who specializes in BIM and uses AI tools in building documentation.'],
+  contactTitle: 'Contact me',
+  contact: 'Send me a message about a project or a question. I will reply by email.',
 }
