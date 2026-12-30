@@ -16,7 +16,7 @@ export default function App() {
   const project = piece && projectOf(piece)
 
   /* A project opens at its top and stays put while its pieces are switched;
-     #gallery and #about scroll to their section, also from a project. */
+     #gallery, #about and #contact scroll to their section, also from a project. */
   useEffect(() => {
     document.title = project ? `${project.title}, ${site.name}` : `${site.name}, ${site.headline.toLowerCase()}`
   }, [project])
@@ -46,6 +46,9 @@ export default function App() {
               </Link>
               <Link href="#about" color="primary">
                 About
+              </Link>
+              <Link href="#contact" color="primary">
+                Contact
               </Link>
             </Stack>
           }
