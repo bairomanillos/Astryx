@@ -4,6 +4,7 @@ import { Stack } from '@astryxdesign/core/Stack'
 import { Text } from '@astryxdesign/core/Text'
 import { TopNav } from '@astryxdesign/core/TopNav'
 import { Home } from './components/Home'
+import { ModerationPage } from './components/ModerationPage'
 import { ProjectPage } from './components/ProjectPage'
 import { site } from './content/site'
 import { pieces, projectOf } from './content/works'
@@ -50,7 +51,7 @@ export default function App() {
           }
         />
       </header>
-      {piece && project ? <ProjectPage key={project.slug} project={project} piece={piece} /> : <Home />}
+      {piece && project ? <ProjectPage key={project.slug} project={project} piece={piece} /> : hash === 'moderate' ? <ModerationPage /> : <Home />}
       <footer className="wrap">
         <Stack className="site-foot" direction="horizontal" justify="between" gap={4} wrap="wrap">
           <Text weight="semibold">{site.name}</Text>

@@ -6,19 +6,47 @@ export type Comment = {
   createdAt: string
 }
 
-/*
- * Where comments are kept. The pages only know this shape, so connecting a
- * shared comment service means writing one more CommentStore and exporting it
- * as commentStore below.
- */
+export type NewComment = {
+  name: string
+  text: string
+  /* Hidden from people; only programs fill it in. */
+  website: string
+}
+
+/* Several comments were sent within a minute. */
+export class TooFastError extends Error {}
+
 export interface CommentStore {
   /* False while comments stay in the visitor's own browser. */
   isShared: boolean
   list(projectSlug: string): Promise<Comment[]>
-  add(projectSlug: string, comment: { name: string; text: string }): Promise<Comment>
-  remove(projectSlug: string, id: string): Promise<void>
+  /* Gives back the comment if it shows at once, or null if it waits for approval. */
+  add(projectSlug: string, comment: NewComment): Promise<Comment | null>
+  /* Only where visitors can take their own comments back. */
+  remove?(projectSlug: string, id: string): Promise<void>
 }
 
+/* Comments kept by the site's own server, in worker/index.ts. */
+const serverStore: CommentStore = {
+  isShared: true,
+  async list(projectSlug) {
+    const answer = await fetch(`/api/comments?project=${encodeURIComponent(projectSlug)}`)
+    if (!answer.ok) throw new Error(`Comments answered ${answer.status}`)
+    return answer.json()
+  },
+  async add(projectSlug, comment) {
+    const answer = await fetch('/api/comments', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ project: projectSlug, ...comment }),
+    })
+    if (answer.status === 429) throw new TooFastError()
+    if (!answer.ok) throw new Error(`Comments answered ${answer.status}`)
+    return null
+  },
+}
+
+/* Comments kept in the visitor's browser, for previews without a server. */
 const key = (projectSlug: string) => `comments:${projectSlug}`
 
 /* Keeps comments for this visit when the browser refuses storage. */
@@ -60,8 +88,12 @@ const browserStore: CommentStore = {
     return comment
   },
   async remove(projectSlug, id) {
-    write(projectSlug, read(projectSlug).filter((c) => c.id !== id))
+    write(
+      projectSlug,
+      read(projectSlug).filter((c) => c.id !== id),
+    )
   },
 }
 
-export const commentStore = browserStore
+/* `npm run build:preview` keeps comments in the browser. */
+export const commentStore = import.meta.env.MODE === 'preview' ? browserStore : serverStore

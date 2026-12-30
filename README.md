@@ -25,6 +25,18 @@ after changing it. `src/gallery.css` holds the page layout.
 
 ## Comments
 
-`src/lib/comments.ts` keeps comments in the visitor's own browser. To share them
-between visitors, write a `CommentStore` that talks to a server and export it as
-`commentStore`.
+`src/lib/comments.ts` sends comments to the site's own server. A build made with
+`npm run build:preview` has no server and keeps them in the visitor's browser.
+
+## Going online with Cloudflare
+
+`wrangler.jsonc` describes the site for Cloudflare Workers. `worker/index.ts` is
+the comment server. Its database is created on the first deploy, and its table on
+the first visit.
+
+New comments wait until you approve them at `/#moderate`. That page opens with
+the password stored in Cloudflare as a secret named `MODERATION_KEY`. Without
+that secret nobody can open it.
+
+To try everything on your own computer, put `MODERATION_KEY=anything` in a file
+called `.dev.vars` and run `npm start`.

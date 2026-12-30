@@ -8,9 +8,8 @@ import { Text } from '@astryxdesign/core/Text'
 import { TextArea } from '@astryxdesign/core/TextArea'
 import { TextInput } from '@astryxdesign/core/TextInput'
 import { Timestamp } from '@astryxdesign/core/Timestamp'
-import { commentStore, type Comment } from '../lib/comments'
-
-const MAX_LENGTH = 1000
+import { commentStore, TooFastError, type Comment } from '../lib/comments'
+import { MAX_NAME, MAX_TEXT } from '../lib/limits'
 
 export function Comments({ projectSlug }: { projectSlug: string }) {
   const [comments, setComments] = useState<Comment[]>([])
@@ -19,6 +18,8 @@ export function Comments({ projectSlug }: { projectSlug: string }) {
   const [hasTried, setHasTried] = useState(false)
   const [isSending, setIsSending] = useState(false)
   const [problem, setProblem] = useState('')
+  const [website, setWebsite] = useState('')
+  const [isWaiting, setIsWaiting] = useState(false)
 
   useEffect(() => {
     let isCurrent = true
@@ -31,32 +32,43 @@ export function Comments({ projectSlug }: { projectSlug: string }) {
     }
   }, [projectSlug])
 
-  const isTooLong = text.length > MAX_LENGTH
+  const isTooLong = text.trim().length > MAX_TEXT
+  const isNameTooLong = name.trim().length > MAX_NAME
   const send = async (event: FormEvent) => {
     event.preventDefault()
     setHasTried(true)
-    if (!name.trim() || !text.trim() || isTooLong) return
+    if (!name.trim() || !text.trim() || isTooLong || isNameTooLong) return
     setIsSending(true)
     setProblem('')
+    setIsWaiting(false)
     try {
-      const added = await commentStore.add(projectSlug, { name: name.trim(), text: text.trim() })
-      setComments((list) => [...list, added])
+      const added = await commentStore.add(projectSlug, { name: name.trim(), text: text.trim(), website })
+      if (added) setComments((list) => [...list, added])
+      else setIsWaiting(true)
       setText('')
       setHasTried(false)
-    } catch {
-      setProblem('Your comment was not sent. Your text is still here, so you can try again.')
+    } catch (error) {
+      setProblem(
+        error instanceof TooFastError
+          ? 'You have sent several comments in a row. Wait a minute, then send this one.'
+          : 'Your comment was not sent. Your text is still here, so you can try again.',
+      )
     } finally {
       setIsSending(false)
     }
   }
   const remove = async (id: string) => {
-    await commentStore.remove(projectSlug, id)
+    await commentStore.remove?.(projectSlug, id)
     setComments((list) => list.filter((c) => c.id !== id))
   }
 
-  const nameError = hasTried && !name.trim() ? 'Enter a name' : undefined
+  const nameError = isNameTooLong
+    ? `Shorten this to ${MAX_NAME} characters`
+    : hasTried && !name.trim()
+      ? 'Enter a name'
+      : undefined
   const textError = isTooLong
-    ? `Shorten this to ${MAX_LENGTH} characters`
+    ? `Shorten this to ${MAX_TEXT} characters`
     : hasTried && !text.trim()
       ? 'Write a comment first'
       : undefined
@@ -85,7 +97,7 @@ export function Comments({ projectSlug }: { projectSlug: string }) {
                   <Text as="p" className="comment-text">
                     {comment.text}
                   </Text>
-                  {!commentStore.isShared && (
+                  {commentStore.remove && (
                     <Stack align="start">
                       <Button size="sm" variant="ghost" label="Remove" onClick={() => remove(comment.id)} />
                     </Stack>
@@ -122,13 +134,23 @@ export function Comments({ projectSlug }: { projectSlug: string }) {
                 {problem}
               </Text>
             )}
-            {!commentStore.isShared && (
-              <Text type="supporting" color="secondary">
-                Preview: comments are saved only in your own browser for now.
-              </Text>
-            )}
+            {isWaiting && <Text role="status">Thank you. Your comment will show here once it is approved.</Text>}
+            <Text type="supporting" color="secondary">
+              {commentStore.isShared
+                ? 'Your name and comment will be public once approved.'
+                : 'Preview: comments are saved only in your own browser for now.'}
+            </Text>
           </Stack>
         </FormLayout>
+        <input
+          className="trap"
+          name="website"
+          value={website}
+          onChange={(event) => setWebsite(event.target.value)}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+        />
       </form>
     </Stack>
   )
