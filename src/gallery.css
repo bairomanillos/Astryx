@@ -1,4 +1,4 @@
-/* Hallmark · Stage hero, the build animation beside the head · theme: Astryx viewport, extends neutral · nav: edge-aligned · footer: colophon line */
+/* Hallmark · Index opening, the gallery wall is the first screen · theme: Astryx viewport, extends neutral · nav: edge-aligned · footer: colophon line */
 /* Hallmark · waive 26b · pressed states come from the Astryx buttons and tabs · this file only lays out links around pictures */
 /* Layout the Astryx components do not cover. Colours, type, spacing and radii
    come from the theme's tokens only. */
@@ -36,24 +36,6 @@ html {
   min-width: 0;
 }
 
-/* Opening: the headline beside the lead piece, filling the first screen. */
-.opening {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  gap: var(--spacing-6) var(--spacing-10);
-  align-items: center;
-  min-height: min(calc(100svh - 5rem), 40rem);
-  padding-block: var(--spacing-6);
-}
-.opening-text {
-  max-width: 40ch;
-}
-.lead-frame {
-  position: relative;
-  display: block;
-  aspect-ratio: 16 / 9;
-}
-
 /* Any picture or clip. */
 .media {
   display: block;
@@ -61,13 +43,6 @@ html {
   height: 100%;
   object-fit: cover;
   background: var(--color-background-muted);
-}
-.lead-toggle {
-  position: absolute;
-  inset-block-start: var(--spacing-4);
-  inset-inline-end: var(--spacing-4);
-  border-radius: var(--radius-element);
-  background: var(--color-background-surface);
 }
 
 /* Rows of works at their own proportions: each tile's width follows its
@@ -122,10 +97,6 @@ html {
 .tile-link:focus-visible {
   outline: none;
 }
-.lead-link:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 4px;
-}
 
 .block {
   padding-block: clamp(var(--spacing-12), 9vw, 8rem) 0;
@@ -136,7 +107,7 @@ html {
   justify-content: space-between;
   align-items: end;
   gap: var(--spacing-4);
-  padding-block-end: var(--spacing-8);
+  padding-block: var(--spacing-8) var(--spacing-6);
 }
 
 .about {
@@ -226,7 +197,6 @@ html {
 }
 
 @media (max-width: 52rem) {
-  .opening,
   .about,
   .work {
     grid-template-columns: minmax(0, 1fr);
@@ -234,9 +204,6 @@ html {
   }
   .work {
     gap: var(--spacing-12);
-  }
-  .opening {
-    min-height: 0;
   }
   .wall-row {
     display: grid;

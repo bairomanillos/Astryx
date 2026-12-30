@@ -7,32 +7,18 @@ import { Text } from '@astryxdesign/core/Text'
 import { site } from '../content/site'
 import { pieces } from '../content/works'
 import { toRows } from '../lib/rows'
-import { LeadPiece } from './LeadPiece'
 import { PieceTile } from './PieceTile'
 
 export function Home() {
   const [kind, setKind] = useState('all')
-  const [lead, ...others] = pieces
-  const shown = kind === 'all' ? others : pieces.filter((piece) => piece.kind === kind)
+  const shown = kind === 'all' ? pieces : pieces.filter((piece) => piece.kind === kind)
 
   return (
     <main>
-      <section className="wrap opening">
-        <Stack gap={5}>
-          <Heading level={1} type="display-1" weight="medium" className="page-head">
-            {site.headline}
-          </Heading>
-          <Text as="p" className="opening-text">
-            {site.intro}
-          </Text>
-        </Stack>
-        <LeadPiece piece={lead} />
-      </section>
-
-      <section className="wrap block" id="gallery" aria-labelledby="gallery-title">
+      <section className="wrap" id="gallery" aria-labelledby="gallery-title">
         <header className="wall-head">
-          <Heading level={2} type="display-2" weight="medium" id="gallery-title">
-            Gallery
+          <Heading level={1} type="display-2" weight="medium" id="gallery-title" className="page-head">
+            {site.headline}
           </Heading>
           <TabList value={kind} onChange={setKind} size="lg" aria-label="Show">
             <Tab value="all" label="All" />

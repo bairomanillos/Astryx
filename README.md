@@ -14,7 +14,7 @@ Requires Node.js 22.13 or later.
 
 1. Put the picture in `public/works/`. For an animation, add an MP4 and a still.
    Keep each file under 25 MB.
-2. Add an entry to `src/content/works.ts`. The first piece leads the home page.
+2. Add an entry to `src/content/works.ts`. The gallery keeps that order.
 
 The name, headline and About text are in `src/content/site.ts`.
 

@@ -4,7 +4,8 @@ export type Row = { pieces: Piece[]; rest: number }
 
 /* Splits pieces, in order, into rows whose proportions add up to about
    `target`. `rest` is the empty share that keeps a short last row from
-   growing taller than the others. */
+   growing taller than the others. A piece left alone at the end joins the
+   row before it. */
 export function toRows(pieces: Piece[], target = 3): Row[] {
   const rows: Row[] = []
   let row: Piece[] = []
@@ -19,6 +20,7 @@ export function toRows(pieces: Piece[], target = 3): Row[] {
     row.push(piece)
     sum += ratio
   }
-  if (row.length > 0) rows.push({ pieces: row, rest: Math.max(0, target * 0.85 - sum) })
+  if (row.length === 1 && rows.length > 0) rows[rows.length - 1].pieces.push(row[0])
+  else if (row.length > 0) rows.push({ pieces: row, rest: Math.max(0, target * 0.85 - sum) })
   return rows
 }

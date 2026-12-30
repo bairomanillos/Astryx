@@ -11,8 +11,6 @@ export type Piece = {
   /* Animations only. */
   video?: string
   seconds?: number
-  /* The moment, in seconds, that the still was taken from. */
-  imageAt?: number
   hasSound?: boolean
   /* What it shows, for people who can't see it. */
   alt: string
@@ -31,7 +29,7 @@ export type Project = {
   pieces: Piece[]
 }
 
-/* The first piece of the first project leads the home page. */
+/* The gallery shows the pieces in this order. */
 export const projects: Project[] = [
   {
     slug: 'house',
@@ -48,7 +46,6 @@ export const projects: Project[] = [
         image: 'works/house-build.jpg',
         video: 'works/house-build.mp4',
         seconds: 37,
-        imageAt: 11,
         alt: 'Raised timber house with a red roof and a railed porch on a block of lawn',
         width: 1920,
         height: 1080,
@@ -60,7 +57,7 @@ export const projects: Project[] = [
     title: 'Two-car carport canopy',
     description:
       'A folded canopy over two parking bays, with a timber-look ceiling, yellow braces and a firewall at the back. The utility and garbage rooms sit behind the cars.',
-    tools: ['Claude', 'Blender'],
+    tools: ['Claude Opus 5.6', 'Blender'],
     pieces: [
       {
         slug: 'carport-corner',
@@ -122,6 +119,7 @@ export const projects: Project[] = [
     title: 'Covered sports court',
     description:
       'A long gabled hall over a blue court. Open mesh sides let the air through, and a wide shutter opens the front to the street.',
+    tools: ['Claude Opus 5.6', 'BIMcraft'],
     pieces: [
       {
         slug: 'court-street',
